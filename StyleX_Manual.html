@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STYLE-X Premium Dashboard</title>
+    <style>
+        /* إعدادات الخلفية الفاخرة للواجهة الاحترافية */
+        body {
+            background-color: #050505;
+            margin: 0;
+            padding: 40px 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        /* الحاوية الرئيسية مع تأثير الزجاج المظلم (Glassmorphism) */
+        .slide-container {
+            background: linear-gradient(135deg, #101010 0%, #0a0a0a 100%);
+            border-radius: 24px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9), 
+                        0 0 50px rgba(184, 147, 84, 0.05);
+            display: flex;
+            flex-direction: column;
+            min-height: 750px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* توهج ذهبي تفاعلي يتحرك خلف الحاوية بواسطة الـ JS */
+        .glow-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(800px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), rgba(184, 147, 84, 0.07), transparent 40%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* خط النيون الذهبي المتحرك في الأعلى */
+        .top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, #b89354, #d4af37, #b89354, transparent);
+            background-size: 200% 100%;
+            animation: goldGlow 4s linear infinite;
+        }
+
+        @keyframes goldGlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* صندوق احتواء الصورة ثلاثي الأبعاد الاحترافي */
+        .hero-image-wrapper {
+            width: 100%;
+            height: 480px;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #111111 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(184, 147, 84, 0.15);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7),
+                        inset 0 0 30px rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: border-color 0.5s ease;
+        }
+
+        .hero-image-wrapper:hover {
+            border-color: rgba(214, 175, 55, 0.5);
+        }
+
+        /* إضاءة خلفية ناعمة تركز على الصورة وتكبرها لتملأ الإطار بوضوح */
+        .hero-image-wrapper img {
+            width: 95%;
+            height: 95%;
+            object-fit: contain;
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.8));
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* تضخيم الصورة بنعومة عند تمرير الفأرة فوق الإطار */
+        .hero-image-wrapper:hover img {
+            transform: scale(1.02);
+        }
+
+        /* تأثير دخول ناعم للنصوص والعناوين */
+        .text-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation-delay: 0.2s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .brand-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 15px;
+        }
+
+        .logo-anis {
+            max-height: 50px;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+        }
+
+        .logo-stylex {
+            max-height: 60px;
+            filter: drop-shadow(0 4px 12px rgba(214, 175, 55, 0.2));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        h2.slide-subtitle {
+            font-size: 32px;
+            color: #ffffff;
+            margin: 15px 0;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            background: linear-gradient(90deg, #fff, #d4af37, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .welcome-text {
+            font-size: 19px;
+            line-height: 1.8;
+            color: #a0a0a0;
+            max-width: 880px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* إبراز العبارات المهمة داخل النص باللون الذهبي */
+        .welcome-text linear, .welcome-text strong {
+            color: #d4af37;
+            font-weight: 600;
+        }
+
+        .footer-brand {
+            position: absolute;
+            bottom: 20px;
+            left: 50px;
+            font-weight: 600;
+            color: #444;
+            letter-spacing: 3px;
+            font-size: 13px;
+            z-index: 2;
+            transition: color 0.3s;
+        }
+
+        .slide-container:hover .footer-brand {
+            color: #b89354;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="slide-container" id="premiumSlide">
+        <div class="top-bar"></div>
+        <div class="glow-bg" id="glowOverlay"></div>
+        
+        <div class="hero-image-wrapper">
+            <img src="https://i.postimg.cc/PJGp68nh/Screenshot-2026-06-12-172110.png" alt="STYLE-X ORIENTAL ENGINE FULL VIEW">
+        </div>
+
+        <div class="text-content">
+            <div class="brand-logos">
+                <img src="https://i.postimg.cc/njkhrrLw/Screenshot-2026-06-12-172603.png" class="logo-stylex" alt="STYLE-X ORIENTAL">
+            </div>
+            <h2 class="slide-subtitle">المحرك الذكي الاحترافي للموسيقى الشرقية</h2>
+            <p class="welcome-text">
+                مرحباً بك في الدليل الرسمي الشامل لمشروع <strong>Style-X</strong>. تم تصميم هذا النظام لدمج مرونة الهندسة الصوتية داخل بيئة <strong>FL Studio</strong> مع قوة وإمكانيات الأورج الاحترافي، ليمنح العازف والموزع تحكماً حياً ومباشراً في الإيقاعات والمقامات الشرقية بدقة متناهية.
+            </p>
+        </div>
+        <div class="footer-brand">ANIS BOUCHAMA</div>
+    </div>
+
+    <script>
+        const container = document.getElementById('premiumSlide');
+        const glow = document.getElementById('glowOverlay');
+
+        container.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            // حساب مكان مؤشر الفأرة بالنسبة للحاوية لإنشاء الإضاءة الديناميكية
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            container.style.setProperty('--mouse-x', `${x}px`);
+            container.style.setProperty('--mouse-y', `${y}px`);
+        });
+    </script>
+
+</body>
+</html>
+<div class="slide-container" id="centerDisplaySlide" style="margin-top: 50px;">
+        <div class="top-bar"></div>
+        <div class="glow-bg" id="glowOverlayCenter"></div>
+        
+        <div class="slide-title">MAIN DISPLAY DESIGN & INTERACTION</div>
+        
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="badge" style="background: #b89354; color: #121212;">VISUAL FEEDBACK ENGINE</span>
+                    <h3 style="font-size: 26px; color: #fff; margin-bottom: 15px;">REAL-TIME LIVE PERFORMANCE RESPONSE</h3>
+                    <p style="font-size: 17px; color: #aaa; margin-bottom: 25px; line-height: 1.7;">
+                        تتميز الشاشة بذكاء الاستجابة البصرية المباشرة؛ حيث لا تكتفي بعرض البيانات الثابتة، بل تتغير وتتفاعل ديناميكياً مع كل حركة أداء يقوم بها العازف على الكيبورد:
+                    </p>
+                    
+                    <ul class="bullet-list" style="padding-right: 5px;">
+                        <li><strong>TRANSPOSE, OCTAVE & SPLIT:</strong> بمجرد الضغط على الأزرار الخاصة بها في لوحة التحكم، تظهر قيمتها وحالتها الجديدة فوراً على الشاشة لضمان دقة الأداء دون تشتيت.</li>
+                        <li><strong>CHANNEL ON / OFF System:</strong> نظام تفاعلي لحظي؛ بمجرد الضغط على زر القناة، تضيء على الشاشة لتوضح حالة التشغيل، وتنطفئ فوراً عند إيقافها لتسهيل التحكم المباشر بالـ Mixer.</li>
+                        <li><strong>SMART VOLUME SLIDER:</strong> عند تحريك فادرز الصوت لموازنة الميكسر، تظهر القيمة الرقمية الدقيقة (Value) متحركة ومباشرة **فوق الـ SLIDER في الشاشة**، لتمنحك دقة تامة في الهندسة الصوتية الحية.</li>
+                    </ul>
+                </div>
+
+                <div class="hero-image-wrapper" style="height: 420px; margin-bottom: 0;">
+                    <img src="https://i.postimg.cc/nz99YG56/Screenshot-2026-06-12-172514.png" alt="STYLE-X Central Dashboard Dynamic Interaction">
+                </div>
+            </div>
+        </div>
+        <div class="footer-brand">ANIS BOUCHAMA</div>
+    </div>
+
+    <script>
+        const containerCenter = document.getElementById('centerDisplaySlide');
+        const glowCenter = document.getElementById('glowOverlayCenter');
+
+        containerCenter.addEventListener('mousemove', (e) => {
+            const rect = containerCenter.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            containerCenter.style.setProperty('--mouse-x', `${x}px`);
+            containerCenter.style.setProperty('--mouse-y', `${y}px`);
+        });
+    </script>
+<div class="slide-container" id="scaleSettingSlide" style="margin-top: 50px;">
+        <div class="top-bar"></div>
+        <div class="glow-bg" id="glowOverlayScale"></div>
+        
+        <div class="slide-title">ORIENTAL SCALE & QUARTER TONE CONTROL</div>
+        
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="badge" style="background: #b89354; color: #121212;">SCALE ENGINE</span>
+                    <h3 style="font-size: 26px; color: #fff; margin-bottom: 15px;">PRECISION TUNING FOR ORIENTAL MODES</h3>
+                    <p style="font-size: 17px; color: #aaa; margin-bottom: 25px; line-height: 1.7;">
+                        نظام ضبط السلم الشرقي في **STYLE-X** يمنحك الحرية الكاملة في التحول بين المقامات الموسيقية المعقدة بلمسة واحدة، مع استجابة بصرية فائقة الدقة:
+                    </p>
+                    
+                    <ul class="bullet-list" style="padding-right: 5px;">
+                        <li><strong>QUARTER TONE (SIKAH) ADJUSTMENT:</strong> إمكانية تحويل أي نوتة موسيقية إلى "ربع تون" فوراً، مما يتيح لك عزف السيكا والبياتي والرست بدقة هرتز متناهية.</li>
+                        <li><strong>VISUAL KEY INDICATORS:</strong> بمجرد تفعيل التشريق على نوتة معينة، تضيء الأزرار الخاصة بها باللون الأحمر على الواجهة لتمنحك **Visual Confirmation** فورياً للنوتات المشروّقة.</li>
+                        <li><strong>SCALE MEMORY PRESETS:</strong> نظام تخزين واستدعاء سريع لبنوك المقامات الجاهزة؛ يمكنك الانتقال من مقام إلى آخر أثناء العزف الحي دون أي انقطاع في الصوت.</li>
+                        <li><strong>REAL-TIME TUNING LOGIC:</strong> تمت برمجة المحرك ليتفاعل لحظياً مع تغييرات السلم، مما يضمن توافق الـ Accompaniment (المصاحبة) مع السلم المشرّق تلقائياً.</li>
+                    </ul>
+                </div>
+
+                <div class="hero-image-wrapper" style="height: 380px; margin-bottom: 0; border-color: rgba(212, 175, 55, 0.3);">
+                    <img src="https://i.postimg.cc/0NQwrsCs/Screenshot-2026-06-12-172458.png" alt="STYLE-X Oriental Scale Settings Interaction">
+                </div>
+            </div>
+        </div>
+        <div class="footer-brand">ANIS BOUCHAMA</div>
+    </div>
+
+    <script>
+        const containerScale = document.getElementById('scaleSettingSlide');
+        const glowScale = document.getElementById('glowOverlayScale');
+
+        containerScale.addEventListener('mousemove', (e) => {
+            const rect = containerScale.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            containerScale.style.setProperty('--mouse-x', `${x}px`);
+            containerScale.style.setProperty('--mouse-y', `${y}px`);
+        });
+    </script>
+<div class="slide-container" id="styleEngineSlide" style="margin-top: 50px;">
+        <div class="top-bar"></div>
+        <div class="glow-bg" id="glowOverlayStyle"></div>
+        
+        <div class="slide-title">ADVANCED STYLE ENGINE & RHYTHM EMULATION</div>
+        
+        <div class="content-area">
+            <div class="two-column">
+                <div class="hero-image-wrapper" style="height: 400px; margin-bottom: 0; border-color: rgba(212, 175, 55, 0.4);">
+                    <img src="https://i.postimg.cc/SKsMjhGK/Screenshot-2026-06-12-172505.png" alt="STYLE-X Style Control with LED Emulation">
+                </div>
+
+                <div>
+                    <span class="badge" style="background: #b89354; color: #121212;">HARDWARE-GRADE EMULATION</span>
+                    <h3 style="font-size: 26px; color: #fff; margin-bottom: 15px;">PERFECT YAMAHA A1000 STYLE SIMULATION</h3>
+                    <p style="font-size: 17px; color: #aaa; margin-bottom: 25px; line-height: 1.7;">
+                        لم نكتفِ بضبط الإيقاعات فحسب، بل قمنا بهندسة الواجهة لتكون **محاكاة بصرية كاملة لأورج ياماها أ 1000**، مما يمنحك تجربة عزف احترافية مألوفة:
+                    </p>
+                    
+                    <ul class="bullet-list" style="padding-right: 5px;">
+                        <li><strong>Active Variation LED:</strong> يضيء مؤشر اللاد (LED) بثبات فوق التنويع الحالي (A, B, C, D)، تماماً مثل الأورج الحقيقي.</li>
+                        <li><strong>Break/Fill Flashing:</strong> عند الضغط على الـ AUTO FILLIN أو البريك، يبدأ مؤشر اللاد بالوميض بسرعة مذهلة ومتزامنة مع الإيقاع لتأكيد التنفيذ.</li>
+                        <li><strong>Live LED Response:</strong> استجابة لحظية مبرمجة لربط لقطات الـ LEDs بحالة المحرك الإيقاعي، لضمان استقرار العازف البصري أثناء الحفلات.</li>
+                        <li><strong>Transition Consistency:</strong> يتم محاكاة منطق الانتقال؛ حيث يتغير الـ LED فوراً عند اختيار تنويع جديد، ويستمر في الوميض حتى تكتمل النقلة الإيقاعية.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-brand">ANIS BOUCHAMA</div>
+    </div>
+
+    <script>
+        const containerStyle = document.getElementById('styleEngineSlide');
+        const glowStyle = document.getElementById('glowOverlayStyle');
+
+        containerStyle.addEventListener('mousemove', (e) => {
+            const rect = containerStyle.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            containerStyle.style.setProperty('--mouse-x', `${x}px`);
+            containerCenter.style.setProperty('--mouse-y', `${y}px`);
+        });
+    </script>
+<div class="slide-container" id="voiceControlSlide" style="margin-top: 50px;">
+        <div class="top-bar"></div>
+        <div class="glow-bg" id="glowOverlayVoice"></div>
+        
+        <div class="slide-title">VOICE SELECTION & BANK CONTROL</div>
+        
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="badge" style="background: #b89354; color: #121212;">SOUND ARCHITECTURE</span>
+                    <h3 style="font-size: 26px; color: #fff; margin-bottom: 15px;">TOTAL CONTROL OVER INSTRUMENT BANKS</h3>
+                    <p style="font-size: 17px; color: #aaa; margin-bottom: 25px; line-height: 1.7;">
+                        نظام اختيار الأصوات في **STYLE-X** مصمم ليوفر وصولاً فورياً (Instant Access) إلى مكتباتك الموسيقية، مما يضمن تدفق الأداء دون تأخير.
+                    </p>
+                    
+                    <ul class="bullet-list" style="padding-right: 5px;">
+                        <li><strong>BANK SELECTION:</strong> تنقل سلس بين بنوك الأصوات الرئيسية (Strings, Brass, Lead, Pads) بضغطة زر واحدة.</li>
+                        <li><strong>SOUND LAYER ENGINE:</strong> إمكانية دمج صوتين (Dual Voice) مع تحكم مستقل في مستوى الصوت لكل طبقة (Mixer Balance).</li>
+                        <li><strong>OCTAVE & TUNE OFFSET:</strong> تخصيص دقيق لطبقة الصوت (Octave Shift) لكل بنك على حدة، ليناسب ذوقك الموسيقي في كل أغنية.</li>
+                        <li><strong>VISUAL SELECTION CONFIRMATION:</strong> إضاءة خضراء تظهر فوق البنك المختار، لتنبيه العازف بصرياً بالصوت النشط حالياً في الأداء الحي.</li>
+                    </ul>
+                </div>
+
+                <div class="hero-image-wrapper" style="height: 380px; margin-bottom: 0; border-color: rgba(212, 175, 55, 0.3);">
+                    <img src="https://i.postimg.cc/cJ7dqDjb/Screenshot-2026-06-12-183637.png" alt="STYLE-X Voice Selection Bank">
+                </div>
+            </div>
+        </div>
+        <div class="footer-brand">ANIS BOUCHAMA</div>
+    </div>
+
+    <script>
+        const containerVoice = document.getElementById('voiceControlSlide');
+        const glowVoice = document.getElementById('glowOverlayVoice');
+
+        containerVoice.addEventListener('mousemove', (e) => {
+            const rect = containerVoice.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            containerVoice.style.setProperty('--mouse-x', `${x}px`);
+            containerVoice.style.setProperty('--mouse-y', `${y}px`);
+        });
+    </script>
+<div class="slide-container" id="regMemSlide" style="margin-top: 50px;">
+        <div class="top-bar"></div>
+        <div class="glow-bg" id="glowOverlayReg"></div>
+        
+        <div class="slide-title">REGISTRATION MEMORY SYSTEM</div>
+        
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="badge" style="background: #b89354; color: #121212;">INSTANT PERFORMANCE RECALL</span>
+                    <h3 style="font-size: 26px; color: #fff; margin-bottom: 15px;">TOTAL SYSTEM SNAPSHOTS</h3>
+                    <p style="font-size: 17px; color: #aaa; margin-bottom: 25px; line-height: 1.7;">
+                        نظام الـ Registration Memory في **STYLE-X** يعمل كـ "صورة فورية" لكامل حالة الأورج، مما يتيح لك التنقل بين إعدادات أغاني مختلفة تماماً في أجزاء من الثانية أثناء العزف الحي.
+                    </p>
+                    
+                    <ul class="bullet-list" style="padding-right: 5px;">
+                        <li><strong>GLOBAL SNAPSHOTS:</strong> كل زر يحفظ حالة الإيقاع، الأصوات (Layer/Main)، الـ Transpose، والـ Quarter Tone المفعّل حالياً.</li>
+                        <li><strong>INSTANT RECALL:</strong> استجابة فورية بدون أي تأخير، مما يضمن ثبات الصوت أثناء التحويل بين البنوك أو الأغاني.</li>
+                        <li><strong>ORGANIZED BANKS:</strong> إمكانية تنظيم الذاكرة في بنوك متعددة، لتكون جاهزاً لكل لون موسيقي (شرقي، غربي، شعبي) بضغطة زر.</li>
+                        <li><strong>VISUAL FEEDBACK:</strong> إضاءة LED مخصصة فوق كل زر لتأكيد الزر النشط حالياً في الحفلة.</li>
+                    </ul>
+                </div>
+
+                <div class="hero-image-wrapper" style="height: 380px; margin-bottom: 0; border-color: rgba(212, 175, 55, 0.3);">
+                    <img src="https://i.postimg.cc/g0T6ZTMH/Screenshot-2026-06-12-172524.png" alt="STYLE-X Registration Memory System">
+                </div>
+            </div>
+        </div>
+        <div class="footer-brand">ANIS BOUCHAMA</div>
+    </div>
+
+    <script>
+        const containerReg = document.getElementById('regMemSlide');
+        const glowReg = document.getElementById('glowOverlayReg');
+
+        containerReg.addEventListener('mousemove', (e) => {
+            const rect = containerReg.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            containerReg.style.setProperty('--mouse-x', `${x}px`);
+            containerReg.style.setProperty('--mouse-y', `${y}px`);
+        });
+    </script>
+<div class="slide-container" id="padControlSlide" style="margin-top: 50px;">
+        <div class="top-bar"></div>
+        <div class="glow-bg" id="glowOverlayPad"></div>
+        
+        <div class="slide-title">MULTI-PADS & LOOPING SYSTEM</div>
+        
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="badge" style="background: #b89354; color: #121212;">LIVE PERFORMANCE ENHANCEMENT</span>
+                    <h3 style="font-size: 26px; color: #fff; margin-bottom: 15px;">DYNAMIC PHRASE & SFX ENGINE</h3>
+                    <p style="font-size: 17px; color: #aaa; margin-bottom: 25px; line-height: 1.7;">
+                        نظام الـ **Multi-Pads** في محرك **STYLE-X** هو الأداة المثالية لإضافة طابع حي ومبدع لعزفك، حيث يتيح لك دمج جمل إيقاعية ومؤثرات صوتية متزامنة تماماً مع الإيقاع الرئيسي:
+                    </p>
+                    
+                    <ul class="bullet-list" style="padding-right: 5px;">
+                        <li><strong>REAL-TIME TEMPO SYNC:</strong> جميع الجمل الموسيقية واللوبس (Loops) المسجلة داخل الـ Pads تتزامن تلقائياً مع سرعة الإيقاع (BPM) لضمان دقة زمنية مثالية.</li>
+                        <li><strong>LOOP & PHRASE CONTROL:</strong> إمكانية تشغيل جمل موسيقية مكررة (Rhythmic Phrases) تنسجم مع الكوردات التي تعزفها، مما يمنحك طبقات صوتية إضافية.</li>
+                        <li><strong>ONE-TOUCH STOP:</strong> زر مخصص لإيقاف جميع الـ Pads النشطة فوراً، لتسهيل عمليات الانتقال الحادة (Sharp Transitions) والقفلات الموسيقية.</li>
+                        <li><strong>SFX & AMBIANCE:</strong> بنوك مخصصة للمؤثرات الصوتية والسينمائية (Impacts, Risers) التي تزيد من حماس الأداء في اللحظات الحاسمة من الأغنية.</li>
+                    </ul>
+                </div>
+
+                <div class="hero-image-wrapper" style="height: 380px; margin-bottom: 0; border-color: rgba(212, 175, 55, 0.3);">
+                    <img src="https://i.postimg.cc/pT55YJ7S/Screenshot-2026-06-12-172553.png" alt="STYLE-X Multi-Pads System Interaction">
+                </div>
+            </div>
+        </div>
+        <div class="footer-brand">ANIS BOUCHAMA</div>
+    </div>
+
+    <script>
+        // كود التفاعل الخاص بشريحة الـ PAD
+        const containerPad = document.getElementById('padControlSlide');
+        const glowPad = document.getElementById('glowOverlayPad');
+
+        containerPad.addEventListener('mousemove', (e) => {
+            const rect = containerPad.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            containerPad.style.setProperty('--mouse-x', `${x}px`);
+            containerPad.style.setProperty('--mouse-y', `${y}px`);
+        });
+    </script>
+<div class="slide-container" id="finalSlide" style="margin-top: 50px;">
+        <div class="top-bar"></div>
+        <div class="glow-bg" id="glowOverlayFinal"></div>
+        
+        <div class="slide-title">MASTER CONTROL & SYSTEM FINALIZATION</div>
+        
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="badge" style="background: #b89354; color: #121212;">SYSTEM ARCHITECTURE</span>
+                    <h3 style="font-size: 26px; color: #fff; margin-bottom: 15px;">TOTAL MASTERY OVER PERFORMANCE</h3>
+                    <p style="font-size: 17px; color: #aaa; margin-bottom: 25px; line-height: 1.7;">
+                        في ختام هذه الرحلة داخل **STYLE-X**، نصل إلى محطة التحكم الرئيسية. هذه اللوحة هي الميناء الأخير الذي يربط إعدادات الصوت بالإخراج النهائي، مما يضمن لك تجربة أداء متكاملة تتسم بالقوة، المرونة، والاحترافية التي تضاهي أكبر الأنظمة العالمية.
+                    </p>
+                    
+                    <p style="font-size: 17px; color: #fff; font-weight: bold; margin-bottom: 20px;">
+                        لقد صُمم هذا المحرك ليكون رفيقك الأوفى في كل حفلة، مستجيباً لكل لمسة، وموفراً كل ما تحتاجه للتميز الفني. الآن، المحرك جاهز.. العزف ينتظرك!
+                    </p>
+                </div>
+
+                <div class="hero-image-wrapper" style="height: 380px; margin-bottom: 0; border-color: rgba(212, 175, 55, 0.3);">
+                    <img src="https://i.postimg.cc/Dwq9mSgn/Screenshot-2026-06-12-172603.png" alt="STYLE-X Master Control Final Panel">
+                </div>
+            </div>
+        </div>
+        <div class="footer-brand">ANIS BOUCHAMA - THE ULTIMATE EXPERIENCE</div>
+    </div>
+
+    <script>
+        // كود التفاعل الخاص بالشريحة الختامية
+        const containerFinal = document.getElementById('finalSlide');
+        const glowFinal = document.getElementById('glowOverlayFinal');
+
+        containerFinal.addEventListener('mousemove', (e) => {
+            const rect = containerFinal.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            containerFinal.style.setProperty('--mouse-x', `${x}px`);
+            containerFinal.style.setProperty('--mouse-y', `${y}px`);
+        });
+    </script>
+<div class="contact-footer" style="margin-top: 40px; padding: 20px; border-top: 1px solid rgba(184, 147, 84, 0.3); text-align: center;">
+            <h4 style="color: #b89354; margin-bottom: 15px; font-size: 18px; letter-spacing: 2px;">CONTACT & TECHNICAL SUPPORT</h4>
+            <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; color: #fff;">
+                <p>👤 <strong>Facebook:</strong> Anis Bouchama</p>
+                <p>📸 <strong>Instagram:</strong> @an_is.bou_chama</p>
+                <p>🎵 <strong>TikTok:</strong> Style-X</p>
+                <p>📞 <strong>Phone:</strong> 0669372944</p>
+            </div>
+            <p style="margin-top: 15px; font-size: 14px; color: #666;">© 2026 ANIS BOUCHAMA - ALL RIGHTS RESERVED</p>
+        </div>
